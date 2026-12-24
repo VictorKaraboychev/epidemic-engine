@@ -6,12 +6,12 @@ import { Caveat, FatalityMeasure, IntervalKind, PathogenId, type PathogenProfile
  * - R₀ ≈ 3.0 (range 1.5–4 across US regions and seasons), fitted to US surveillance [Reis & Shaman 2016].
  * - Infectious ≈ 6.4 days on average, the same fit [Reis & Shaman 2016].
  * - ≈ 0.31% of RSV chest infections (lower respiratory) fatal in children under 5 worldwide, 2019:
- *   101,400 deaths ÷ 33.0 million episodes [Li 2022]. A per-episode rate for young children, applied to everyone.
+ *   101,400 deaths ÷ 33.0 million episodes [Li 2022]. A per-episode rate, for the base group (under 5).
  * - Latent ≈ 3 days: median incubation 4.4 days [Lessler 2009], less the 1–2 days people are contagious before
  *   symptoms [CDC].
  * - Protection against reinfection ≈ 70% in the 6 months after infection and ≈ 19% at 6–11 months, Kenyan birth
  *   cohort: half-life = 182.6 × ln 2 / ln(0.70 / 0.19) ≈ 97 days [Ohuma 2012]. Children only.
- * - No age data: published age-specific rates are per hospitalization, not per infection.
+ * - No other age groups: published age-specific rates are per hospitalization, not per infection.
  * - No superspreading estimate: no published dispersion k for RSV.
  * - Vaccine (RSVPreF3 OA, age 60+), against RSV illness, not infection: 71.7% in the first season [Papi 2023], 40.6% in
  *   the second [Ison 2024]; half-life ≈ 445 days. ≈ 40% of Americans 75+ vaccinated by late 2024 [Kriss 2024].

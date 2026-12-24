@@ -16,7 +16,7 @@ export enum PathogenId {
 }
 
 /**
- * Group groups a pathogen can have data for (`All` is everyone); add one here to use it (it needn't be an age
+ * Population groups a pathogen can have data for (`All` is everyone); add one here to use it (it needn't be an age
  * group), and a UI names it. `All` also selects a pathogen's base group, whatever it covers (see
  * `Populations.groups`).
  */
@@ -109,7 +109,7 @@ export type CitedDetails = Omit<Cited, "value" | "citation">;
 
 /**
  * Pairs a value with its citation and anything else the source says about it: `cited(2.79, "liu-2020")`, or
- * `cited(3, "lessler-2009", { also: ["cdc-rsv-spread"], interval: between(1.5, 4, "range") })`.
+ * `cited(3, "lessler-2009", { also: ["cdc-rsv-spread"], interval: between(1.5, 4, IntervalKind.Range) })`.
  */
 export const cited = (value: number, citation: CitationId, details: CitedDetails = {}): Cited => ({ value, citation, ...details });
 
@@ -155,13 +155,12 @@ export const protectionCitations = (protection: Protection): CitationId[] => [
 ];
 
 /**
- * A disease's published values, keyed by the simulator parameter each one sets (plus the R₀ to target). The optional
- * ones switch features on: a disease with a latent period can run with an exposed compartment, one with a dispersion k
- * can run with superspreading. What each value's source says is written out under `presets.details` in the catalog,
- * which takes the numbers from here.
+ * A disease's published values, keyed by the model parameter each one sets (plus the R₀ to target). The optional ones
+ * switch features on: a disease with a latent period can run with an exposed compartment, one with a dispersion k can
+ * run with superspreading.
  */
 export interface PathogenValues {
-    /** R₀ the simulator targets (it solves for the daily transmission rate that gives it on the network). */
+    /** R₀ to target (`solveTransmission` solves for the daily transmission rate that gives it on the network). */
     r0: Cited;
     /** Mean infectious period (days) of infections that end in recovery. */
     infectiousDays: Cited;
@@ -193,13 +192,13 @@ export interface PathogenValues {
     infectiousnessHalfLife?: Cited;
 }
 
-/** One population group's data, as its sources report it: fatality, vaccine coverage, both, or neither. */
 /** Ages from `from` to `to` years, inclusive. */
 export interface AgeRange {
     from: number;
     to: number;
 }
 
+/** One population group's data, as its sources report it: fatality, vaccine coverage, both, or neither. */
 export interface PopulationGroup<Id extends Group = PopulationGroupId> {
     id: Id;
     /** Who exactly the numbers cover, as the source reports it: ages ("75", "0–4") or a short description. */
@@ -236,7 +235,7 @@ export enum FatalityMeasure {
  * the groups the data covers are listed (incomplete data is fine), and groups needn't be ages.
  */
 export interface Populations {
-    /** What the groups split people by; names the section's explanation. */
+    /** What the groups split people by. */
     kind: PopulationKind;
     /**
      * What every fatality rate here is per: an infection (IFR), a symptomatic illness (CDC influenza burden), or a
@@ -245,7 +244,7 @@ export interface Populations {
     measure: FatalityMeasure;
     /**
      * The base group first: the disease's overall data (its fatality is the default rate, and without one nobody
-     * dies), for whoever the sources measured it in. That's everyone ("all") for most diseases, but any group fits
+     * dies), for whoever the sources measured it in. That's everyone (`Group.All`) for most diseases, but any group fits
      * (children under 5 for RSV, GBMSM for mpox), so a UI can name who the numbers are about. Then the narrower groups
      * with data.
      */
@@ -253,7 +252,7 @@ export interface Populations {
 }
 
 /**
- * Published vaccine data, for the simulator's vaccinated compartment (vaccinated people's susceptibility = 1 −
+ * Published vaccine data, for the vaccinated compartment (vaccinated people's susceptibility = 1 −
  * efficacy, waning with the half-life): the same shape as immunity after infection, with efficacy required. Coverage
  * is population data, so it lives on `populations`.
  */
@@ -282,12 +281,12 @@ export interface PathogenProfile<Id extends string = string> {
      */
     contacts: number;
     /**
-     * Protection against reinfection after recovery. A half-life lets immunity wane in the simulator; lifelong means
-     * there is nothing to wane (and says why the option is off).
+     * Protection against reinfection after recovery. A half-life lets immunity wane; lifelong means there is nothing
+     * to wane.
      */
     immunity?: Protection;
     /** Fatality (overall and by group) and vaccine coverage. */
     populations: Populations;
-    /** Vaccination data (not used by the simulator yet). */
+    /** Vaccine effectiveness, or why there is none. */
     vaccination?: Vaccination;
 }

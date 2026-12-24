@@ -6,7 +6,7 @@ break the API, and a patch version (0.2.0 → 0.2.1) doesn't.
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-11-20
+## [0.2.0] - 2026-12-23
 
 ### Added
 
@@ -31,11 +31,12 @@ break the API, and a patch version (0.2.0 → 0.2.1) doesn't.
 - Data: a `setting` on cited values (where and when they were measured), `year` and `doi` on citations, age ranges
   on population groups.
 - `epidemic-engine/advanced`: every building block, for your own models and runs.
-- `VERSION`, this changelog, and CI on Node 20, 22 and 24 with the literature validation.
+- On npm as `epidemic-engine`.
+- `VERSION`, this changelog, and CI on Node 22, 24 and 26 with the literature validation.
 
 ### Changed
 
-- **Breaking.** The main entry exports what most uses need (28 runtime names); the rest moved to
+- **Breaking.** The main entry exports what most uses need (29 runtime names); the rest moved to
   `epidemic-engine/advanced`.
 - **Breaking.** Names: `Disease` → `PathogenProfile`, `simulationModel` → `seirdModel`, `SimulationModelParams` →
   `SeirdModelParams`, `buildSimulationNetwork` → `buildPopulationNetwork`, `mulberry32` → `seededRandom`,
@@ -54,13 +55,15 @@ break the API, and a patch version (0.2.0 → 0.2.1) doesn't.
 - App-specific choices: `hidden` pathogens and `Pathogen.visible`, citation numbering (`CITATION_ORDER`,
   `citationNumber`), `MAX_POPULATION_GROUPS`, `DEFAULT_POPULATION`, `effectivePopulation`, and each person's dot radius
   (`Network.r`, `NODE_RADIUS`).
+- Unused exports: `SEIRD_MODEL` (use `seirdModel({ exposed: true })`), `MODEL_FEATURES`, `networkKey` and
+  `infectiousnessAfterInfection` (use `infectionTimeline`).
 - `definePathogen`, `getPathogen`, `PATHOGENS` and `createPathogen` (see the `Pathogen` class).
 
 ## [0.1.0] - 2026-11-19
 
 ### Added
 
-- The epidemic simulator's engine as a package: contact networks of up to a million people, compartmental models,
+- The engine as a package: contact networks of up to a million people, compartmental models,
   the event-driven stochastic run, the deterministic reference, R₀ on a network, and eleven pathogens with cited data.
 
 [0.2.0]: https://github.com/VictorKaraboychev/epidemic-engine/compare/54fb946...v0.2.0

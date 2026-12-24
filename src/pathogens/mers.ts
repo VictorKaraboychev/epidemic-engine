@@ -2,7 +2,7 @@ import { Caveat, FatalityMeasure, IntervalKind, PathogenId, type PathogenProfile
 
 /**
  * MERS. R₀ below 1, so most chains die out on their own, yet hospital superspreading caused large clusters (Korea
- * 2015: 186 cases, one patient infected 85). Pair with Superspreading to see both.
+ * 2015: 186 cases, one patient infected 85).
  * - R₀ ≈ 0.47 (95% CI 0.29–0.80), with dispersion k ≈ 0.26 (95% CI 0.09–1.24) [Kucharski & Althaus 2015].
  * - Illness onset to death: median 11.5 days; to discharge: 14 days, Middle East hospital outbreaks [Sha 2017].
  *   Clinical durations, so they overstate the infectious window.

@@ -3,9 +3,9 @@
  * neighbours (optionally a varying number, so a few people have many), with a share of contacts made with people
  * anywhere instead (a small world: Watts & Strogatz 1998). Purely local contacts make a lattice-like network where
  * a case's contacts are mostly each other's, so an outbreak can only creep outwards as a wave front; real contact
- * patterns mix household and neighbourhood contacts with distant ones. Positions are in world units (the view scales
- * them to the screen). Optionally, neighbours are grouped into households (all members linked to each other, and
- * household contacts can transmit more readily: `householdWeight`).
+ * patterns mix household and neighbourhood contacts with distant ones. Positions are in world units. Optionally,
+ * neighbours are grouped into households (all members linked to each other, and household contacts can transmit more
+ * readily: `householdWeight`).
  *
  * Everything is stored in flat typed arrays (positions, an edge list, and each person's contacts as one compressed
  * array), so a network of a million people and millions of contacts builds in a couple of seconds and copies between
@@ -65,7 +65,7 @@ export interface NetworkOptions {
     households?: { sizes: number[]; weight: number };
 }
 
-/** Placement gives up after this many tries (at least), or this many per person, if the canvas is too crowded. */
+/** Placement gives up after this many tries (at least), or this many per person, if the area is too crowded. */
 const MIN_PLACEMENT_ATTEMPTS = 120000;
 const PLACEMENT_ATTEMPTS_PER_NODE = 500;
 

@@ -30,8 +30,8 @@ export interface SeirsParams extends ModelParams {
 }
 
 /**
- * Not used by the site yet: a model with a latent period, waning immunity and vaccination, to check the engine
- * handles more than SIRD. S → E → I → R → S, and S → V (vaccinated, partly protected) → S as protection wanes.
+ * A model with a latent period, waning immunity and vaccination, to check the engine handles more than SIRD.
+ * S → E → I → R → S, and S → V (vaccinated, partly protected) → S as protection wanes.
  */
 export const SEIRS_V_MODEL: CompartmentModel<SeirsParams> = {
     id: "seirs-v",
@@ -46,6 +46,6 @@ export const SEIRS_V_MODEL: CompartmentModel<SeirsParams> = {
     indexEntry: "i",
 };
 
-/** A wide, short world (as a banner-shaped view would show) and a small population. */
+/** A wide, short world and a small population. */
 export const WIDE_LAYOUT = { width: 1152, height: 176 };
-export const FIGURE_POPULATION = 250;
+export const SMALL_POPULATION = 250;

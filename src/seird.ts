@@ -1,5 +1,5 @@
 /**
- * The SEIRD model the simulator runs, as data (see `model.ts`): infectious → recovered or died, each outcome with its
+ * The SEIRD model outbreaks run, as data (see `model.ts`): infectious → recovered or died, each outcome with its
  * own infectious period, with an optional exposed (latent) compartment, gradually waning immunity and vaccination.
  * Lifelong protection and flat infectiousness are infinite half-lives.
  */
@@ -60,12 +60,10 @@ export interface ModelFeatures {
     vaccination: boolean;
 }
 
-export const MODEL_FEATURES = ["exposed", "waning", "superspreading", "vaccination"] as const satisfies (keyof ModelFeatures)[];
-
 const models = new Map<string, SeirdModel>();
 
 /**
- * The simulator's model for a set of features: SIRD (infectious → recovered or died, each outcome with its own
+ * The model for a set of features: SIRD (infectious → recovered or died, each outcome with its own
  * infectious period), plus an exposed compartment, gradually waning immunity and/or vaccination. One model per
  * combination, cached.
  */

@@ -89,9 +89,3 @@ export const infectionTimeline = <P extends ModelParams>(
     const mean = total > 0 ? curve.reduce((sum, value, day) => sum + value * (day + 1), 0) / total : 0;
     return { curve: total > 0 ? curve.map((value) => value / total) : curve, mean, occupancy, strength };
 };
-
-/** How infectious a new infection is on each day after it began (see `infectionTimeline`). */
-export const infectiousnessAfterInfection = <P extends ModelParams>(model: CompartmentModel<P>, params: P) => {
-    const { curve, mean } = infectionTimeline(model, params);
-    return { curve, mean };
-};

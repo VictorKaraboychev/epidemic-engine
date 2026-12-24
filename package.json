@@ -1,7 +1,6 @@
 {
     "name": "epidemic-engine",
     "version": "0.2.0",
-    "private": true,
     "description": "Stochastic epidemics on contact networks of up to a million people, with a deterministic reference and pathogens set from published estimates (every value cited).",
     "keywords": [
         "epidemic",

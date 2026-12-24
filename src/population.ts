@@ -79,7 +79,7 @@ export interface PopulationBuildOptions {
     seed?: number;
     /** Where and how people live and meet. Default `Population.US_2024`. */
     profile?: PopulationProfile;
-    /** The area people are placed in, in world units (a view scales it to the screen). Default `DEFAULT_WORLD`. */
+    /** The area people are placed in, in world units. Default `DEFAULT_WORLD`. */
     world?: { width: number; height: number };
     /** Superspreading's gatherings: contact numbers vary far more, so a few people meet very many. Default false. */
     superspreading?: boolean;
@@ -97,10 +97,6 @@ export interface PopulationData {
 }
 
 export type PopulationOptions = PopulationBuildOptions | PopulationData;
-
-/** Equal keys build equal networks (for one profile). */
-export const networkKey = ({ seed, world = DEFAULT_WORLD, people, contacts = DEFAULT_CONTACTS, superspreading = false }: PopulationBuildOptions) =>
-    `${seed}:${world.width}x${world.height}:${people}:${contacts}:${superspreading ? 1 : 0}`;
 
 /** Spacing that fits everyone into the area. */
 const nodeSpacing = (width: number, height: number, people: number) =>

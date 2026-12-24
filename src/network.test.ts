@@ -6,7 +6,7 @@ import { DESKTOP } from "./test-support.js";
 const degrees = (network: ReturnType<typeof buildNetwork>) => Array.from({ length: network.count }, (_, i) => degreeOf(network, i));
 
 describe("buildNetwork", () => {
-    it("places the full population inside the canvas, deterministically", () => {
+    it("places the full population inside the area, deterministically", () => {
         const network = buildNetwork(seededRandom(123), DESKTOP);
         expect(network.count).toBe(250);
         for (let i = 0; i < network.count; i++) {

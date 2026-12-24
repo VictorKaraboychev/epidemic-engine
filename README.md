@@ -1,6 +1,7 @@
 # epidemic-engine
 
 [![CI](https://github.com/VictorKaraboychev/epidemic-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/VictorKaraboychev/epidemic-engine/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/epidemic-engine)](https://www.npmjs.com/package/epidemic-engine)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 Stochastic epidemics on contact networks of up to a million people, with a deterministic reference curve, and
@@ -21,10 +22,8 @@ pathogens set from published estimates, every value cited.
 
 ## Install
 
-Not on npm yet; install a release from GitHub (it builds on install):
-
 ```bash
-npm install github:VictorKaraboychev/epidemic-engine#v0.2.0
+npm install epidemic-engine
 ```
 
 ## Quick start
@@ -235,7 +234,7 @@ The engine follows standard practice for stochastic network models, and checks i
 - **Infectiousness profile**: people are most infectious early in their infectious period, halving every `infectiousnessHalfLife` days (`Infinity`: flat). Each pathogen's half-life is fitted so simulated generation intervals match the published ones (Wallinga & Lipsitch 2007), keeping the published latent and infectious periods (a `fitted` caveat; `validation/calibrate.test.ts` reproduces the fit). `infectionTimeline` gives the resulting course of an infection by day since exposure.
 - **Population**: see [The population](#the-population).
 - **Event-driven**: rather than rolling every day for every infectious person's every contact, when someone becomes infectious the day they'd first infect each contact (or never, within their stay) is drawn at once from the same daily chances, and each stay's end is known on entry; a day handles only what happens on it (Kiss, Miller & Simon 2017). Outbreaks are the same in distribution (final size, peak, timing and die-out rates match the daily version), and a million-person outbreak runs 1.7× (8-day infectious periods) to 3.7× (21-day) faster, quiet days about 15×.
-- **Theory curve**: the deterministic reference treats people exactly as the simulation does, only averaged (each stay's whole-day gamma distribution and the infectiousness profile, by days since entering), with the same R₀. On a contact network people are often exposed by several infectious contacts at once and the first one infects them, so infections follow each other faster than the disease's own timeline (generation-interval contraction, Kenah, Lipsitch & Robins 2008): measles' realized generation interval is ≈ 11.7 days, as published, against ≈ 15.5 for the timeline alone. `measureEarlyGrowth` and `calibrateTheory` correct for this on networks of 2,000 people or more: a dozen quick outbreaks on the network itself measure its pace, and the reference keeps its R₀ but runs its stages at that pace from the measured start. Peaks then line up within ≈ 2–6% for every pathogen (up to 18% late without it, for measles and pertussis); a single run can still lead or lag by luck in its first cases. (`Outbreak.theory()` gives the uncorrected curve.)
+- **Theory curve**: the deterministic reference treats people exactly as the simulation does, only averaged (each stay's whole-day gamma distribution and the infectiousness profile, by days since entering), with the same R₀. On a contact network people are often exposed by several infectious contacts at once and the first one infects them, so infections follow each other faster than the disease's own timeline (generation-interval contraction, Kenah, Lipsitch & Robins 2008): measles' realized generation interval is ≈ 11.7 days, as published, against ≈ 15.5 for the timeline alone. `measureEarlyGrowth` and `calibrateTheory` correct for this on networks of 2,000 people or more: a dozen quick outbreaks on the network itself measure its pace, and the reference keeps its R₀ but runs its stages at that pace from the measured start. Peaks then line up within ≈ 2–6% for every pathogen (up to 18% late without it, for measles and pertussis); a single run can still lead or lag by luck in its first cases. (`outbreak.theory({ calibrated: true })` applies the correction; `theory()` alone gives the uncorrected curve.)
 - **R₀** is the network's measured reproduction: early epidemics are run on each network (`reproductionCurve`), and the transmission rate is solved against that curve (`solveTransmission`) rather than the tree-like formula T × excess degree, which overstates R on a clustered network.
 - **Superspreading**: Lloyd-Smith et al.'s k is the total unevenness, so the network's own (measured with the reproduction curve) is taken out and individual infectiousness supplies the rest.
 - **Protection** after vaccination or infection is all-or-nothing per person, and people infected anyway carry cited protection against death and onward spread.
@@ -246,12 +245,19 @@ The engine follows standard practice for stochastic network models, and checks i
 
 The package follows [semantic versioning](https://semver.org/); while it's 0.x, a minor version can break the API
 (the main entry least, `/advanced` more often). Changes are in [CHANGELOG.md](./CHANGELOG.md), and each release is a
-tag with a [GitHub release](https://github.com/VictorKaraboychev/epidemic-engine/releases). Pull requests add their
-changes under Unreleased in the changelog; to release, rename that section to the new version (with the date), then
+tag with a [GitHub release](https://github.com/VictorKaraboychev/epidemic-engine/releases) and a version on
+[npm](https://www.npmjs.com/package/epidemic-engine). Pull requests add their changes under Unreleased in the
+changelog. To release, open a pull request that renames that section to the new version (with the date) and bumps it:
 
 ```bash
-npm version minor        # or patch / major: bumps package.json and VERSION, commits and tags
-git push --follow-tags   # the Release workflow checks it and publishes the GitHub release
+npm version minor --no-git-tag-version   # or patch / major: package.json, the lockfile and VERSION
+```
+
+Once it's merged, tag `main`; the Release workflow runs every check, then publishes to npm and GitHub:
+
+```bash
+git checkout main && git pull
+git tag v0.3.0 && git push origin v0.3.0
 ```
 
 ## Develop

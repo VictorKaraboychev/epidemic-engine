@@ -110,7 +110,7 @@ export const reproductionCurve = (network: Network, random: Random): Reproductio
     return { r, dispersion };
 };
 
-/** The curve a tree-like network with this mean excess degree would have (R = T × excess degree): for tests. */
+/** The curve a tree-like network with this mean excess degree would have (R = T × excess degree). */
 export const treeCurve = (excessDegree: number): ReproductionCurve => ({
     r: Float64Array.from({ length: REPRODUCTION_GRID + 1 }, (_, step) => (step / REPRODUCTION_GRID) * excessDegree),
     dispersion: new Float64Array(REPRODUCTION_GRID + 1).fill(Infinity),

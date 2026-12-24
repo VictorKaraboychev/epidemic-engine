@@ -1241,8 +1241,7 @@ export const individualDispersion: (target: number, contacts: number) => number 
 export const infectedCount: (compiled: Pick<CompiledModel, "infected">, counts: number[]) => number;
 
 // @public
-export const infectionTimeline: <P extends ModelParams>(model: CompartmentModel<P>, params: P,
-input?: {
+export const infectionTimeline: <P extends ModelParams>(model: CompartmentModel<P>, params: P, input?: {
     minInfectiousShare?: number;
 }) => {
     curve: Float64Array<ArrayBuffer>;
@@ -1253,12 +1252,6 @@ input?: {
 
 // @public
 export const INFECTIOUSNESS_TABLE_DAYS = 400;
-
-// @public
-export const infectiousnessAfterInfection: <P extends ModelParams>(model: CompartmentModel<P>, params: P) => {
-    curve: Float64Array<ArrayBuffer>;
-    mean: number;
-};
 
 // @public
 export const infectiousnessTable: <P extends ModelParams>(compartment: Compartment<P>, params: P) => Float64Array<ArrayBuffer> | null;
@@ -1313,9 +1306,6 @@ export const MIN_CASES_FOR_SHARE = 20;
 // @public
 export const MIN_GROWTH_PEOPLE = 2000;
 
-// @public (undocumented)
-export const MODEL_FEATURES: ["exposed", "waning", "superspreading", "vaccination"];
-
 // @public
 export interface ModelFeatures {
     exposed: boolean;
@@ -1364,9 +1354,6 @@ export const networkFromContacts: (count: number, pairs: Iterable<readonly [numb
     householdOf?: ArrayLike<number>;
     householdWeight?: number;
 }) => Network;
-
-// @public
-export const networkKey: (input: PopulationBuildOptions) => string;
 
 // @public (undocumented)
 export interface NetworkOptions {
@@ -1685,7 +1672,7 @@ export interface PopulationData {
     seed?: number;
 }
 
-// @public (undocumented)
+// @public
 export interface PopulationGroup<Id extends Group = PopulationGroupId> {
     ages?: AgeRange;
     covers: string;
@@ -1864,9 +1851,6 @@ export const seededVaccinated: (order: number[], indexCases: number[], count: nu
 
 // @public
 export const seededVaccinatedByCoverage: (order: number[], indexCases: number[], coverageOf: (person: number) => number) => number[];
-
-// @public
-export const SEIRD_MODEL: CompartmentModel<SeirdParams>;
 
 // @public
 export enum SeirdCompartment {
