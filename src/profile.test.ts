@@ -7,7 +7,7 @@ import { US_2024 } from "./population.js";
 const HOUSEHOLD_SIZES = US_2024.households!.shares;
 const HOUSEHOLD_WEIGHT = (US_2024.households!.transmission as { value: number }).value;
 import { pathogenParams } from "./presets.js";
-import { infectionTimeline, infectiousnessAfterInfection } from "./profile.js";
+import { infectionTimeline } from "./profile.js";
 import { seededRandom } from "./random.js";
 import { type SeirdModelParams, seirdModel } from "./seird.js";
 import { seirdParams } from "./test-support.js";
@@ -17,7 +17,7 @@ const params = (overrides: Partial<SeirdModelParams>) => seirdParams({ beta: 0.2
 
 describe("infectiousness profile", () => {
     it("is zero while latent, sums to one, and its mean is the intrinsic generation interval", () => {
-        const { curve, mean } = infectiousnessAfterInfection(SEIRD, params({ infectiousnessHalfLife: Infinity }));
+        const { curve, mean } = infectionTimeline(SEIRD, params({ infectiousnessHalfLife: Infinity }));
         expect(curve.reduce((sum, value) => sum + value, 0)).toBeCloseTo(1, 6);
         expect(curve[0]).toBe(0);
         // Flat: latent 5 + about half the (gamma-distributed) 8-day stay, a little more for its spread.
@@ -42,8 +42,8 @@ describe("infectiousness profile", () => {
     });
 
     it("moves infectiousness earlier as it fades faster, keeping the periods", () => {
-        const flat = infectiousnessAfterInfection(SEIRD, params({ infectiousnessHalfLife: Infinity })).mean;
-        const fading = infectiousnessAfterInfection(SEIRD, params({ infectiousnessHalfLife: 1.5 })).mean;
+        const flat = infectionTimeline(SEIRD, params({ infectiousnessHalfLife: Infinity })).mean;
+        const fading = infectionTimeline(SEIRD, params({ infectiousnessHalfLife: 1.5 })).mean;
         expect(fading).toBeLessThan(flat - 2);
         expect(fading).toBeGreaterThan(5);
     });

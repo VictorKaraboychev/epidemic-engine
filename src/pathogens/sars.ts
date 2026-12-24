@@ -10,7 +10,7 @@ import { Bound, Caveat, FatalityMeasure, IntervalKind, PathogenId, type Pathogen
  * - Latent ≈ 4.6 days: mean incubation, with no transmission before symptoms reported [Leung 2004; WHO consensus].
  * - No waning estimate: antibodies last about 2 years, then decline, but protection wasn't measured.
  * - Case fatality by age, May 2003: < 1% (24 and under), 6% (25–44), 15% (45–64), > 50% (65+) [WHO Update 49]. The
- *   outer two are bounds, used as the rate and shown with their sign; the estimates then (14–15% overall) ran above
+ *   outer two are bounds, used as the rate; the estimates then (14–15% overall) ran above
  *   the final 9.6%.
  * - Superspreading: dispersion k ≈ 0.16 (90% CI 0.11–0.64), Singapore 2003 [Lloyd-Smith 2005].
  * - No licensed SARS vaccine has ever existed [Li 2020].

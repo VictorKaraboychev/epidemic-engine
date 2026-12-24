@@ -18,7 +18,7 @@ export interface ProtectionSpec {
 }
 
 export interface PathogenSpec {
-    /** A name for it (shown nowhere by the engine; yours to use). */
+    /** A name for it, yours to choose (error messages use it). */
     id: string;
     /** Basic reproduction number: the transmission rate is solved for it on each network. */
     r0: number;

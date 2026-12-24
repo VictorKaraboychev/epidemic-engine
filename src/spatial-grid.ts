@@ -1,8 +1,8 @@
 /**
  * A uniform grid over points, for "what is near here?" queries in O(nearby points) instead of O(all points). Built
  * once from coordinate arrays into two flat arrays (each cell's points, by cell, in index order), so a million points
- * take a few milliseconds and no per-cell objects. Used to build large networks and to find the person under the
- * pointer.
+ * take a few milliseconds and no per-cell objects. Used to build large networks and to find the person nearest
+ * a point.
  */
 export class SpatialGrid {
     readonly columns: number;

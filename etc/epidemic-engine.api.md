@@ -976,8 +976,7 @@ export { History_2 as History }
 // Warning: (ae-forgotten-export) The symbol "CompartmentModel" needs to be exported by the entry point index.d.ts
 //
 // @public
-export const infectionTimeline: <P extends ModelParams>(model: CompartmentModel<P>, params: P,
-input?: {
+export const infectionTimeline: <P extends ModelParams>(model: CompartmentModel<P>, params: P, input?: {
     minInfectiousShare?: number;
 }) => {
     curve: Float64Array<ArrayBuffer>;
@@ -1298,7 +1297,7 @@ export interface PopulationData {
 
 // Warning: (ae-forgotten-export) The symbol "PopulationGroupId" needs to be exported by the entry point index.d.ts
 //
-// @public (undocumented)
+// @public
 export interface PopulationGroup<Id extends Group = PopulationGroupId> {
     ages?: AgeRange;
     covers: string;

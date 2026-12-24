@@ -131,23 +131,6 @@ export interface SeirdParams extends SirdParams {
     latentDays: number;
 }
 
-/** The infectious → recovered or died exits, shared by SIRD and SEIRD. */
-const INFECTIOUS_EXITS = SIRD_MODEL.compartments[1].exits!;
-
-/** SIRD with a latent period: Susceptible → Exposed (infected, not yet infectious) → Infectious → Recovered or Died. */
-export const SEIRD_MODEL: CompartmentModel<SeirdParams> = {
-    id: "seird",
-    compartments: [
-        { key: SeirdCompartment.Susceptible, name: "susceptible", susceptibility: () => 1 },
-        { key: SeirdCompartment.Exposed, name: "exposed", infected: true, exits: [{ to: SeirdCompartment.Infected, days: (p) => p.latentDays }] },
-        { key: SeirdCompartment.Infected, name: "infected", infected: true, infectious: true, exits: INFECTIOUS_EXITS },
-        { key: SeirdCompartment.Recovered, name: "recovered" },
-        { key: SeirdCompartment.Died, name: "died", dead: true },
-    ],
-    infectionEntry: SeirdCompartment.Exposed,
-    indexEntry: SeirdCompartment.Infected,
-};
-
 /* ─── Waning immunity ─── */
 
 /**

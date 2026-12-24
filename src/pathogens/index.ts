@@ -1,7 +1,7 @@
 /**
  * What can be read from a pathogen's data: fatality and vaccine coverage by population group, its values by
- * parameter, and its citations (the `Pathogen` class wraps these as methods). The built-in pathogens' data is in
- * `data.ts`, one file each.
+ * parameter, and its citations (the `Pathogen` class wraps these as methods). Each built-in pathogen's data is in its
+ * own file in this folder.
  */
 import type { CitationId } from "./citations.js";
 import { type Cited, type PathogenProfile, type PathogenValues, type PopulationGroup, Group, citationsFor, protectionCitations } from "./types.js";
@@ -33,8 +33,8 @@ export const vaccineCoverage = (pathogen: PathogenProfile, population: Group) =>
 };
 
 /**
- * The coverage the simulator vaccinates for a population: the group's own figure, else the base group's, else the only
- * published one (e.g. RSV's, for people 75+; the preset's coverage line says whom it covers). Null without any.
+ * The coverage an outbreak vaccinates for a population: the group's own figure, else the base group's, else the only
+ * published one (e.g. RSV's, for people 75+; the group's `covers` says whom it is for). Null without any.
  */
 export const simulatedCoverage = (pathogen: PathogenProfile, population: Group) =>
     vaccineCoverage(pathogen, population) ?? pathogen.populations.groups.find((group) => group.vaccineCoverage)?.vaccineCoverage ?? null;
@@ -51,7 +51,7 @@ export const populationGroup = (pathogen: PathogenProfile | null, population: Gr
     !pathogen ? null : population === Group.All ? baseGroupOf(pathogen) : (pathogen.populations.groups.find((group) => group.id === population) ?? null);
 
 /**
- * The disease's values keyed by the simulator parameter each sets: its own values, plus immunity's half-life (which
+ * The disease's values keyed by the model parameter each sets: its own values, plus immunity's half-life (which
  * lets immunity wane). Fatality is per population (`fatalityRate`), so it isn't here.
  */
 export const parameterValues = (pathogen: PathogenProfile): Partial<Record<keyof PathogenValues | "immunityHalfLife" | "immunityDelay", Cited>> => ({
