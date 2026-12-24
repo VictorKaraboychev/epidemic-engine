@@ -6,7 +6,7 @@ break the API, and a patch version (0.2.0 → 0.2.1) doesn't.
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-11-20
+## [0.2.0] - 2026-12-23
 
 ### Added
 
@@ -31,6 +31,7 @@ break the API, and a patch version (0.2.0 → 0.2.1) doesn't.
 - Data: a `setting` on cited values (where and when they were measured), `year` and `doi` on citations, age ranges
   on population groups.
 - `epidemic-engine/advanced`: every building block, for your own models and runs.
+- On npm as `epidemic-engine`.
 - `VERSION`, this changelog, and CI on Node 20, 22 and 24 with the literature validation.
 
 ### Changed

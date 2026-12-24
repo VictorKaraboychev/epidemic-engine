@@ -1,6 +1,7 @@
 # epidemic-engine
 
 [![CI](https://github.com/VictorKaraboychev/epidemic-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/VictorKaraboychev/epidemic-engine/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/epidemic-engine)](https://www.npmjs.com/package/epidemic-engine)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 Stochastic epidemics on contact networks of up to a million people, with a deterministic reference curve, and
@@ -21,10 +22,8 @@ pathogens set from published estimates, every value cited.
 
 ## Install
 
-Not on npm yet; install a release from GitHub (it builds on install):
-
 ```bash
-npm install github:VictorKaraboychev/epidemic-engine#v0.2.0
+npm install epidemic-engine
 ```
 
 ## Quick start
@@ -246,12 +245,19 @@ The engine follows standard practice for stochastic network models, and checks i
 
 The package follows [semantic versioning](https://semver.org/); while it's 0.x, a minor version can break the API
 (the main entry least, `/advanced` more often). Changes are in [CHANGELOG.md](./CHANGELOG.md), and each release is a
-tag with a [GitHub release](https://github.com/VictorKaraboychev/epidemic-engine/releases). Pull requests add their
-changes under Unreleased in the changelog; to release, rename that section to the new version (with the date), then
+tag with a [GitHub release](https://github.com/VictorKaraboychev/epidemic-engine/releases) and a version on
+[npm](https://www.npmjs.com/package/epidemic-engine). Pull requests add their changes under Unreleased in the
+changelog. To release, open a pull request that renames that section to the new version (with the date) and bumps it:
 
 ```bash
-npm version minor        # or patch / major: bumps package.json and VERSION, commits and tags
-git push --follow-tags   # the Release workflow checks it and publishes the GitHub release
+npm version minor --no-git-tag-version   # or patch / major: package.json, the lockfile and VERSION
+```
+
+Once it's merged, tag `main`; the Release workflow runs every check, then publishes to npm and GitHub:
+
+```bash
+git checkout main && git pull
+git tag v0.3.0 && git push origin v0.3.0
 ```
 
 ## Develop
